@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tanu 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #4facfe 75%, 
+                #667eea 100%);
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-5%, -5%); }
+            50% { transform: translate(-10%, -10%); }
+            75% { transform: translate(-5%, -5%); }
+        }
+
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 10s infinite;
+            opacity: 0.7;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            box-shadow: 0 0 10px white;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 60px 50px;
+            border-radius: 40px;
+            box-shadow: 
+                0 30px 90px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            text-align: center;
+            max-width: 550px;
+            position: relative;
+            z-index: 10;
+            animation: containerPulse 3s ease-in-out infinite;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.3s ease;
+        }
+
+        .container.shake {
+            animation: crazyShake 0.5s ease;
+        }
+
+        @keyframes crazyShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-10px, -10px) rotate(-2deg); }
+            20% { transform: translate(10px, 10px) rotate(2deg); }
+            30% { transform: translate(-10px, 10px) rotate(-2deg); }
+            40% { transform: translate(10px, -10px) rotate(2deg); }
+            50% { transform: translate(-10px, -10px) rotate(-2deg); }
+            60% { transform: translate(10px, 10px) rotate(2deg); }
+            70% { transform: translate(-10px, 10px) rotate(-2deg); }
+            80% { transform: translate(10px, -10px) rotate(2deg); }
+            90% { transform: translate(-5px, 5px) rotate(-1deg); }
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            border-radius: 40px;
+            z-index: -1;
+            animation: borderRotate 4s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes containerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        h1 {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.6));
+        }
+
+        h1.broken-heart {
+            animation: brokenHeartAnim 1s ease;
+        }
+
+        @keyframes brokenHeartAnim {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.3) rotate(-10deg); }
+            50% { transform: scale(0.8) rotate(10deg); }
+            75% { transform: scale(1.2) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .message {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 50px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .name {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 42px;
+            display: inline-block;
+            animation: nameGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes nameGlow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(118, 75, 162, 0.8)); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 22px 50px;
+            font-size: 22px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 
+                0 10px 30px rgba(102, 126, 234, 0.4),
+                0 0 0 3px rgba(255, 255, 255, 0.3) inset;
+            animation: yesGlow 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .yes-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes yesGlow {
+            0%, 100% { 
+                box-shadow: 
+                    0 10px 30px rgba(102, 126, 234, 0.4),
+                    0 0 0 3px rgba(255, 255, 255, 0.3) inset;
+            }
+            50% { 
+                box-shadow: 
+                    0 15px 40px rgba(102, 126, 234, 0.6),
+                    0 0 20px rgba(118, 75, 162, 0.4),
+                    0 0 0 3px rgba(255, 255, 255, 0.3) inset;
+            }
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.15) rotate(-2deg);
+            box-shadow: 
+                0 15px 50px rgba(102, 126, 234, 0.6),
+                0 0 30px rgba(118, 75, 162, 0.5),
+                0 0 0 3px rgba(255, 255, 255, 0.3) inset;
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            color: #666;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .no-btn:hover {
+            background: linear-gradient(135deg, #d0d0d0 0%, #e5e5e5 100%);
+            transform: scale(1.05);
+        }
+
+        .no-btn.shrink {
+            animation: shrinkButton 0.5s ease forwards;
+        }
+
+        @keyframes shrinkButton {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.5); }
+            100% { transform: scale(0.8); }
+        }
+
+        .funny-message {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(102, 126, 234, 0.95);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 30px;
+            font-size: 32px;
+            font-weight: 700;
+            white-space: nowrap;
+            animation: popMessage 0.5s ease;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.6);
+            z-index: 200;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        @keyframes popMessage {
+            0% { 
+                opacity: 0; 
+                transform: translateX(-50%) scale(0);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.2);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .celebration.active {
+            display: flex;
+        }
+
+        .celebration-content {
+            text-align: center;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: white;
+            padding: 60px 50px;
+            border-radius: 50px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .celebration h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            animation: rainbowText 3s infinite;
+        }
+
+        @keyframes rainbowText {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+
+        .celebration p {
+            font-size: 36px;
+            color: #333;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        .emoji {
+            font-size: 120px;
+            margin: 20px 0;
+            animation: bounce 0.8s infinite, rotate 3s infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .crying-emoji {
+            position: fixed;
+            font-size: 60px;
+            pointer-events: none;
+            z-index: 150;
+            animation: fall 3s ease-in forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 30px;
+                max-width: 90%;
+            }
+            
+            h1 {
+                font-size: 70px;
+            }
+            
+            .message {
+                font-size: 22px;
+            }
+            
+            .name {
+                font-size: 32px;
+            }
+            
+            button {
+                padding: 18px 35px;
+                font-size: 18px;
+            }
+            
+            .funny-message {
+                font-size: 24px;
+                padding: 15px 30px;
+            }
+            
+            .celebration-content {
+                padding: 40px 30px;
+                max-width: 90%;
+                margin: 20px;
+            }
+            
+            .celebration h2 {
+                font-size: 60px;
+            }
+            
+            .celebration p {
+                font-size: 28px;
+            }
+            
+            .emoji {
+                font-size: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background" id="heartsContainer"></div>
+    <div class="sparkles" id="sparklesContainer"></div>
+    
+    <div class="container" id="container">
+        <h1 id="mainEmoji">💝</h1>
+        <div class="message">
+            Hey <span class="name">Tanu</span>! 💕<br>
+            Will you be my Valentine?
+        </div>
+        <div class="buttons">
+            <button class="yes-btn" onclick="sayYes()">Yes! 💖</button>
+            <button class="no-btn" id="noBtn" onclick="sayNo()">No 😢</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <div class="emoji">🎉</div>
+            <h2>Yay! 💕</h2>
+            <p>I knew you'd say yes!</p>
+            <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border-radius: 20px; border: 2px solid rgba(102, 126, 234, 0.3);">
+                <p style="font-size: 20px; line-height: 1.8; color: #333; font-weight: 500; font-style: italic;">
+                    "Dear Tanu,<br><br>
+                    From the moment I met you, my world became brighter. Your smile lights up my darkest days, and your laughter is my favorite sound in the world. You make every ordinary moment feel extraordinary.<br><br>
+                    This Valentine's Day, I want you to know that you mean everything to me. You're not just my Valentine - you're my best friend, my joy, and the person I want to share all my tomorrows with.<br><br>
+                    Thank you for saying yes, not just to being my Valentine, but to being the amazing person you are every single day. I promise to cherish you, make you laugh, and be by your side through everything.<br><br>
+                    Forever yours,<br>
+                    With all my love 💖"
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        
+        const funnyMessages = [
+            "Really?? 😱",
+            "Are you sure about that? 🤔",
+            "My heart is breaking! 💔",
+            "Please reconsider! 🥺",
+            "But... but... why?? 😭",
+            "You're killing me here! 😵",
+            "Last chance! 🙏",
+            "Think about all the good times! 🌹",
+            "I'm not crying, you're crying! 😢",
+            "The Yes button is right there! 👉",
+            "Come on, you know you want to! 😏",
+            "Just click Yes already! 😤"
+        ];
+
+        const sadEmojis = ['😢', '😭', '💔', '🥺', '😞', '😔', '☹️', '😿'];
+        
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️', '💘'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 15000);
+        }
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            document.getElementById('sparklesContainer').appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+
+        // Create hearts and sparkles continuously
+        setInterval(createHeart, 300);
+        setInterval(createSparkle, 200);
+        
+        for (let i = 0; i < 15; i++) {
+            createHeart();
+            createSparkle();
+        }
+
+        // Handle No button click
+        function sayNo() {
+            const container = document.getElementById('container');
+            const mainEmoji = document.getElementById('mainEmoji');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.querySelector('.yes-btn');
+            
+            noClickCount++;
+            
+            // Shake the container
+            container.classList.add('shake');
+            setTimeout(() => container.classList.remove('shake'), 500);
+            
+            // Change main emoji to broken heart
+            mainEmoji.textContent = '💔';
+            mainEmoji.classList.add('broken-heart');
+            setTimeout(() => {
+                mainEmoji.textContent = '💝';
+                mainEmoji.classList.remove('broken-heart');
+            }, 1000);
+            
+            // Show funny message
+            showFunnyMessage();
+            
+            // Make crying emojis rain down
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createCryingEmoji(), i * 100);
+            }
+            
+            // Shrink No button
+            noBtn.classList.add('shrink');
+            setTimeout(() => noBtn.classList.remove('shrink'), 500);
+            
+            // Make Yes button bigger and more attractive
+            const currentScale = 1 + (noClickCount * 0.15);
+            yesBtn.style.transform = `scale(${currentScale})`;
+            yesBtn.style.animation = 'yesGlow 1s ease-in-out infinite, heartbeat 0.5s ease-in-out infinite';
+            
+            // Change No button text based on click count
+            if (noClickCount >= 5) {
+                noBtn.textContent = "Stop it! 😭";
+            } else if (noClickCount >= 3) {
+                noBtn.textContent = "Seriously? 😢";
+            }
+        }
+        
+        // Show funny message
+        function showFunnyMessage() {
+            const message = document.createElement('div');
+            message.className = 'funny-message';
+            const randomMessage = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+            message.textContent = randomMessage;
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.style.opacity = '0';
+                message.style.transform = 'translateX(-50%) scale(0)';
+                setTimeout(() => message.remove(), 300);
+            }, 2500);
+        }
+        
+        // Create crying emoji
+        function createCryingEmoji() {
+            const emoji = document.createElement('div');
+            emoji.className = 'crying-emoji';
+            emoji.textContent = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.top = '-60px';
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => emoji.remove(), 3000);
+        }
+
+        // Show celebration
+        function sayYes() {
+            document.getElementById('celebration').classList.add('active');
+            
+            // Create massive confetti effect
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => createConfetti(), i * 15);
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            const emojis = ['💕', '💖', '💗', '💓', '💝', '🌹', '❤️', '✨', '🎉', '🎊', '💐', '😍', '🥰', '😘'];
+            confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            confetti.style.zIndex = '9999';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+            
+            const fallDuration = Math.random() * 3 + 2;
+            const rotation = Math.random() * 720 - 360;
+            const drift = Math.random() * 200 - 100;
+            
+            confetti.animate([
+                { 
+                    transform: 'translateY(0) translateX(0) rotate(0deg)', 
+                    opacity: 1 
+                },
+                { 
+                    transform: `translateY(${window.innerHeight + 100}px) translateX(${drift}px) rotate(${rotation}deg)`, 
+                    opacity: 0.3 
+                }
+            ], {
+                duration: fallDuration * 1000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+            
+            setTimeout(() => confetti.remove(), fallDuration * 1000);
+        }
+    </script>
+</body>
+</html>
